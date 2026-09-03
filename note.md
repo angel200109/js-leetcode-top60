@@ -1,8 +1,8 @@
 ## Page-1
-### 3.无重复字符的最长子串【滑动窗口】
-+ 类型：滑动窗口
-+ 网站：[https://leetcode.cn/problems/longest-substring-without-repeating-characters/description/](https://leetcode.cn/problems/longest-substring-without-repeating-characters/description/)
-+ 口诀：左指针直接定义，右指针用循环向右滑动，如果有重复，从左边去掉重复的元素，直到没有
+## 3.无重复字符的最长子串【滑动窗口、哈希】
++ 类型：滑动窗口、哈希
++ 题目链接：[https://leetcode.cn/problems/longest-substring-without-repeating-characters/description/](https://leetcode.cn/problems/longest-substring-without-repeating-characters/description/)
++ 思路：左指针直接定义，右指针用循环向右滑动，如果有重复，从左边去掉重复的元素，直到没有
 + 时间复杂度：O(n) 
 + 空间复杂度： O(min(n, k))  
 
@@ -23,10 +23,10 @@ var lengthOfLongestSubstring = function (s) {
 };
 ```
 
-### 165.比较版本号【双指针法】
-+ 类型：双指针法
-+ 网站：[https://leetcode.cn/problems/compare-version-numbers/](https://leetcode.cn/problems/compare-version-numbers/)
-+ 口诀记忆：把version1和version2的每个修订号切割出来比较，为什么是i < len1 || j< len2，因为版本号可能有不同数量的修订号
+## 165.比较版本号【双指针】
++ 类型：双指针
++ 题目链接：[https://leetcode.cn/problems/compare-version-numbers/](https://leetcode.cn/problems/compare-version-numbers/)
++ 思路记忆：把version1和version2的每个修订号切割出来比较，为什么是i < len1 || j< len2，因为版本号可能有不同数量的修订号
 + 时间复杂度：O(m+n）
 + 空间复杂度： O(1)  
 
@@ -40,13 +40,13 @@ var compareVersion = function (version1, version2) {
         let x = 0; // version1中一个完整的修订号
         let y = 0; // version2中一个完整的修订号
         for (; i < len1 && version1[i] !== '.'; i++) {
-            x = x * 10 + Number(version1[i]);
+            x = x * 10 + Number(version1[i]); // 字符累加，前导0自动忽略
         }
-        i++;
+        i++; // 跳过"."
         for (; j < len2 && version2[j] !== '.'; j++) {
             y = y * 10 + Number(version2[j]);
         }
-        j++;
+        j++; // 跳过"."
         if (x < y) return -1;
         if (x > y) return 1;
     }
@@ -54,10 +54,10 @@ var compareVersion = function (version1, version2) {
 };
 ```
 
-### 88.合并两个有序数组
-+ 类型：数组
-+ 网站：
-+ 口诀：谁小谁上去，看最后还有谁还有，记得要拷贝回nums1
+## 88.合并两个有序数组【双指针】
++ 类型：双指针
++ 题目链接：https://leetcode.cn/problems/merge-sorted-array/description/
++ 思路：谁小谁上去，看最后还有谁还有，记得要拷贝回nums1
 + 时间复杂度：O(m+n)
 + 空间复杂度： O(m+n)  
 
@@ -65,7 +65,7 @@ var compareVersion = function (version1, version2) {
 var merge = function (nums1, m, nums2, n) {
     let res = [];
     let i = 0, j = 0;
-    while (i < m || j < n) {
+    while (i < m || j < n) { // 谁还没结束就继续
         if (i < m && j < n) {
             if (nums1[i] <= nums2[j]) {
                 res.push(nums1[i]);
@@ -88,10 +88,10 @@ var merge = function (nums1, m, nums2, n) {
 };
 ```
 
-### 20.有效的括号
+## 20.有效的括号【栈】
 + 类型：栈
-+ 网站：
-+ 口诀：如果是左括号，就入栈，如果是右括号，就出栈，看是否与它对应的右边匹配，如果不匹配return false，最后如果栈里还有元素也可以return false
++ 题目链接：https://leetcode.cn/problems/valid-parentheses/description/
++ 思路：如果是左括号，就入栈push，如果是右括号，就出栈pop，看是否与它对应的右边匹配，如果不匹配return false，最后如果栈里还有元素也可以return false。记api：判断一个对象自身是否包含某个属性，Object.hasOwn（obj，prop）
 + 时间复杂度：O(n)
 + 空间复杂度： O(n)  
 
@@ -110,7 +110,7 @@ var isValid = function (s) {
         if (Object.hasOwn(map, x)) {
             stack.push(x);
         } else {
-            // 如果是右括号（出栈一个左括号）
+        // 如果是右括号（出栈一个左括号）
             if (map[stack.pop()] != x) {
                 return false;
             }
@@ -122,12 +122,10 @@ var isValid = function (s) {
 };
 ```
 
-### 415.字符串相加
-+ 类型：字符串
-+ 网站：
-+ 口诀：从最右边开始相加，如果没有，补为0
-每次循环i--，j--，进位需要Math.floor转
-最后reverse().join("")
+## 415.字符串相加【双指针】
++ 类型：双指针
++ 题目链接：https://leetcode.cn/problems/add-strings/description/
++ 思路：从最右边开始相加，如果没有，补为0。最后还有进位不要漏加上去。每次循环i--，j--，进位需要Math.floor转换，最后reverse().join("")
 + 时间复杂度：O(max(m,n))
 + 空间复杂度： O(max(m,n))  
 
@@ -150,11 +148,10 @@ var addStrings = function (num1, num2) {
 };
 ```
 
-### 1.两数之和
+## 1.两数之和【哈希】
 + 类型：哈希map
-+ 网站：
-+ 口诀：存 let n =target-nums[i]和下标;
-时间复杂度为O(n)，比时间复杂度为O(n2)好
++ 题目链接：https://leetcode.cn/problems/two-sum/description/
++ 思路：存 let n = target - nums[i]和下标
 为什么不能像三数之和用sort？因为这个要返回下标，sort之后会乱
 + 时间复杂度：O(n)
 + 空间复杂度： O(n)  
@@ -173,24 +170,35 @@ var twoSum = function (nums, target) {
 };
 ```
 
-### 46.全排列
+## 46.全排列【回溯】
 + 类型：回溯算法
-+ 网站：
-+ 口诀：回溯算法：使用递归来实现，思想是尝试--回退--再尝试，该题回溯使用dfs的思想，到最后一层，再回头
-1.定义函数fn{
-   终止条件 return
-   for{
-     此次处理操作
-     继续调用函数
-     回退操作
-}
-2.第一次调用函数
++ 题目链接：https://leetcode.cn/problems/permutations/
++ 思路：回溯算法：使用递归来实现，思想是尝试--回退--再尝试，该题回溯使用dfs的思想，到最后一层，再回头
+
+> 🟡 **回溯模板（直接背）** 回溯是带撤回的递归！
+>
+> **① 写 dfs 函数：**
+>
+> ```javascript
+> function dfs(...) {
+>     if (终止条件) return;          // 1.终止条件
+>     for (选择 of 可选列表) {        // 枚举每一种选择
+>         做选择;                     // 2.此次处理操作
+>         dfs(...);                  // 3.继续调用函数
+>         撤销选择;                   // 4.回退操作
+>     }
+> }
+> ```
+>
+> **② 第一次调用：** `dfs(初始路径)`
+
 + 时间复杂度：O(n*n!)
 + 空间复杂度： O(n)  
 
 ```javascript
 var permute = function (nums) {
     let res = [];
+    // used数组记录某个数是否被使用，pre数组是正在构造的路径
     let used = new Array(nums.length).fill(false);
     function dfs(pre, used) {
         // 终止条件
@@ -212,15 +220,15 @@ var permute = function (nums) {
         }
     }
 
-    dfs([], used);
+    dfs([], used); // 第一次调用
     return res;
 };
 ```
 
-### 206.反转链表
+## 206.反转链表【链表】
 + 类型：链表
-+ 网站：
-+ 口诀：每次只改一个箭头，两个节点（pre、cur）参与，但依然要记录cur.next，如果不记录的话它会丢失
++ 题目链接：https://leetcode.cn/problems/reverse-linked-list/
++ 思路：每次只改一个箭头，两个节点（pre、cur）参与，但依然要记录cur.next，如果不记录的话它会丢失
 + 时间复杂度：O(n)
 + 空间复杂度： O(1)  
 
@@ -240,11 +248,10 @@ var reverseList = function (head) {
 };
 ```
 
-### 102.二叉树的层序遍历
-+ 类型：二叉树
-+ 网站：
-+ 口诀：用队列存，循环队列，记录每一层的size，然后shift出来
-记得一开始要判断空值，不如不判断，list.push(node.val)会报错
+## 102.二叉树的层序遍历【二叉树层序】
++ 类型：二叉树层序
++ 题目链接：https://leetcode.cn/problems/binary-tree-level-order-traversal/description/
++ 思路：用队列存，循环队列，记录每一层的size，然后shift出来；记得一开始要判断空值，不如不判断，list.push(node.val)会报错
 + 时间复杂度：O(n)
 + 空间复杂度： O(n)  
 
@@ -269,10 +276,10 @@ var levelOrder = function (root) {
 };
 ```
 
-### 53.最大子数组和
-+ 类型：数组 一维dp
-+ 网站：
-+ 口诀：dp[i]代表以第 i 个数结尾的「连续子数组的最大和」，如何求 dp[i] 呢？我们可以考虑 nums[i] 单独成为一段还是加入 dp[i−1] 对应的那一段，这取决于 nums[i] 和 dp[i−1]+nums[i] 的大小。
+## 53.最大子数组和【一维dp】
++ 类型：一维dp
++ 题目链接：https://leetcode.cn/problems/maximum-subarray/description/
++ 思路：dp[i]代表以第 i 个数结尾的「连续子数组的最大和」，如何求 dp[i] 呢？我们可以考虑 nums[i] 单独成为一段还是加入 dp[i−1] 对应的那一段，这取决于 nums[i] 和 dp[i−1]+nums[i] 的大小。
 
 因为状态转移方程只用到dp[i-1]，所以可以进行空间压缩，可以用常量代替数组，该题解没有进行空间压缩。
 + 时间复杂度：O(n)
@@ -291,10 +298,10 @@ var maxSubArray = function (nums) {
 };
 ```
 
-### 146.LRU缓存机制
+## 146.LRU缓存机制
 + 类型：纯背
-+ 网站：
-+ 口诀：构造函数的写法，想清楚为什么要用哈希表+双向链表（看笨猪爆破组）
++ 题目链接：https://leetcode.cn/problems/lru-cache/description/
++ 思路：构造函数的写法，想清楚为什么要用哈希表+双向链表（看笨猪爆破组的题解 https://leetcode.cn/problems/lru-cache/solutions/260362/bu-yong-yu-yan-nei-jian-de-map-gua-dang-feng-zhuan/）
 哈希表的key是key，值是结点(数据结构是ListNode)
 + 时间复杂度：O(1)
 + 空间复杂度： O(capacity)  
@@ -394,10 +401,10 @@ LRUCache.prototype.removeLRUItem = function () {
  */
 ```
 
-### 121.买卖股票的最佳时机
+## 121.买卖股票的最佳时机【贪心】
 + 类型：贪心
-+ 网站：
-+ 口诀：记录一个历史最低价，假设就在这一天卖出，买入的价格是历史最低价
++ 题目链接：https://leetcode.cn/problems/best-time-to-buy-and-sell-stock
++ 思路：记录一个历史最低价，假设就在这一天卖出，买入的价格是历史最低价
 这个做法也可以理解为一维的dp（已空间压缩）
 + 时间复杂度：O(n)
 + 空间复杂度： O(1)  
@@ -414,11 +421,10 @@ var maxProfit = function(prices) {
 };
 ```
 
-### 15.三数之和
+## 15.三数之和【双指针】
 + 类型：双指针
-+ 网站：
-+ 口诀：先sort，一个for循环，三去重
-先sort，为了更好地比较大小，而且这题返回的不是下标，所以可以大胆sort
++ 题目链接：https://leetcode.cn/problems/3sum
++ 思路：先sort，一个for循环，三去重；先sort是为了更好地比较大小，而且这题返回的不是下标，所以可以大胆sort
 
 for循环遍历第一个元素，左右指针遍历第二个和第三个元素
 
@@ -435,7 +441,7 @@ for循环遍历第一个元素，左右指针遍历第二个和第三个元素
  */
 var threeSum = function (nums) {
     let res = [];
-    nums.sort((a, b) => a - b); // 排序
+    nums.sort((a, b) => a - b); // 升序排序
     for (let i = 0; i < nums.length - 2; i++) {
         if (i > 0 && nums[i] == nums[i - 1]) continue; // i去重
         let j = i + 1;
@@ -458,10 +464,10 @@ var threeSum = function (nums) {
 };
 ```
 
-### 141.环形链表
-+ 类型：链表
-+ 网站：
-+ 口诀：用哈希set来存，不是存cur.val，而是存cur！！！
+## 141.环形链表【哈希】
++ 类型：哈希
++ 题目链接：https://leetcode.cn/problems/linked-list-cycle/
++ 思路：用哈希set来存，不是存cur.val，而是存cur！！！
 + 时间复杂度：O(n)
 + 空间复杂度： O(n)  
 
@@ -490,10 +496,11 @@ var hasCycle = function (head) {
 };
 ```
 
-### 112.路径总和
-+ 类型：二叉树 --> 递归
-+ 网站：
-+ 口诀：拓展题：路径总和 III是hot100里的，是任意节点到任意节点的路径满足targetSum
+## 112.路径总和【二叉树递归】
++ 类型：二叉树递归
++ 题目链接：https://leetcode.cn/problems/path-sum/
++ 思路：把路径上的node的值一一加入currentSum，如果已经到达了叶子节点，就直接进行判断
+拓展题：路径总和III是hot100里的（https://leetcode.cn/problems/6eUYwP/），是任意节点到任意节点的路径满足targetSum
 + 时间复杂度：O(n)
 + 空间复杂度： O(h)  
 
@@ -512,6 +519,7 @@ var hasCycle = function (head) {
  * @return {boolean}
  */
 var hasPathSum = function (root, targetSum) {
+    // node是当前遍历的节点，currentSum是当前和
     function dfs(node, currentSum) {
         if (!node) return false;
         currentSum += node.val;
@@ -526,10 +534,10 @@ var hasPathSum = function (root, targetSum) {
 };
 ```
 
-### 21.合并两个有序链表
+## 21.合并两个有序链表【链表】
 + 类型：链表
-+ 网站：
-+ 口诀：创建一个结点 --> new ListNode(0)
++ 题目链接：https://leetcode.cn/problems/merge-two-sorted-lists/description/
++ 思路：创建一个结点 --> new ListNode(0)
 看哪个小，拼哪个上去，最后看看两个链表哪个还有元素
 + 时间复杂度：O(m+n)
 + 空间复杂度： O(1)  
@@ -574,10 +582,10 @@ var mergeTwoLists = function (list1, list2) {
 }
 ```
 
-### 215.数组中的第K个最大元素
+## 215.数组中的第K个最大元素【快速排序】
 + 类型：快速排序
-+ 网站：
-+ 口诀：随机选择pivot，每次可以确定pivot的位置，再选择在pivot的左边继续还是右边继续，注意：
++ 题目链接：https://leetcode.cn/problems/kth-largest-element-in-an-array/
++ 思路：随机选择pivot，每次可以确定pivot的位置，再选择在pivot的左边继续还是右边继续，注意：
 1.为什么要随机选一个数?如果数组本来就是升序的，而每次选第一个数，那就没办法分成两个子数组，时间复杂度会退化
 2.为什么最后是j与pivot交换，而不是i?因为nums[j]<=pivot，nums[i]>=pivot
 + 时间复杂度：O(n)
@@ -634,13 +642,67 @@ function partition(nums, left, right) {
 }
 ```
 
-### 补充题4. 手撕快速排序
-+ 类型：堆排
-+ 网站：
-+ 口诀：先建大根堆，然后将根节点交换到最后，过程中一直要堆化根节点
+## 912. 排序数组【堆排/快排】
++ 类型：堆排/快排
++ 题目链接：
 + 时间复杂度：O(n log n)
 + 空间复杂度： O(log n)  
 
+### 方法一：快排
+思路：每次选一个基准元素pivot，令左边小于等于pivot，右边大于等于pivot
+```javascript
+/**
+ * @param {number[]} nums
+ * @return {number[]}
+ */
+var sortArray = function (nums) {
+    quickSort(nums, 0, nums.length - 1);
+    return nums;
+};
+
+function quickSort(nums, left, right) {
+    if (left >= right) return; // 终止
+
+    // 优化：如果子数组已是升序，直接返回(可不写的)
+    let ordered = true;
+    for (let i = left; i < right; i++) {
+        if (nums[i + 1] < nums[i]) {
+            ordered = false;
+            break;
+        }
+    }
+    if (ordered) return;
+
+    const i = partition(nums, left, right);
+    quickSort(nums, left, i - 1);
+    quickSort(nums, i + 1, right);
+}
+
+function partition(nums, left, right) {
+    let idx = left + Math.floor(Math.random() * (right - left + 1));
+    let pivot = nums[idx];
+    [nums[left], nums[idx]] = [nums[idx], nums[left]];
+    let i = left + 1;
+    let j = right;
+    while (true) {
+        while (i <= j && nums[i] < pivot) {
+            i++;
+        }
+        while (i <= j && nums[j] > pivot) {
+            j--;
+        }
+        if (i >= j) break;
+        [nums[i], nums[j]] = [nums[j], nums[i]];
+        i++;
+        j--;
+    }
+    [nums[left], nums[j]] = [nums[j], nums[left]];
+    return j;
+}
+```
+
+### 方法二：堆排
+思路：先建大根堆，然后将根节点交换到最后，过程中一直要堆化根节点
 ```javascript
 /**
  * @param {number[]} nums
@@ -684,13 +746,14 @@ function maxHeapify(nums, index, heapSize) {
 }
 ```
 
-### 5.最长回文子串
-+ 类型：方法一：双指针
-+ 网站：
-+ 口诀：双重for循环，时间复杂度O(n³)，因为检查是否为回文最坏的时间复杂度也是O(n)，每一个子串都要检查，因此可以考虑动态规划，用之前结果递推是否是回文
-+ 时间复杂度：O(n³)
-+ 空间复杂度： O(1)  
+## 5.最长回文子串【双指针/二维dp】
++ 类型：双指针/二维dp
++ 题目链接：https://leetcode.cn/problems/longest-palindromic-substring/description/
 
+### 方法一：双指针
+思路：该方法时间复杂度较高，因为使用双重for循环，就已经O(n²)了，因为检查是否为回文最坏的时间复杂度也是O(n)，所以时间复杂度是O(n³)。 每一个子串都要检查，因此可以考虑动态规划，用之前结果递推是否是回文。
++ 时间复杂度：O(n³) 
++ 空间复杂度： O(1)  
 ```javascript
 /**
  * @param {string} s
@@ -729,13 +792,9 @@ function isHuiwen(s, left, right) {
 }
 ```
 
-+ 类型：方法二：动态规划 --> 二维数组
-+ 网站：
-+ 口诀：dp[i][j] 表示字符串 s 中从索引 i 到索引 j 的子串是否是回文串
-状态转移方程：如果nums[i]==nums[j]，那么dp[i][j]=dp[i+1][j-1]
-初始化dp[i][i]为1
-该题要特别注意遍历的顺序，为什么先遍历结束的索引位置
-时间复杂度O(n²)
+### 方法二：二维dp
+思路：dp[i][j] 表示字符串 s 中从索引 i 到索引 j 的子串是否是回文串；状态转移方程：如果nums[i]==nums[j]，那么dp[i][j]=dp[i+1][j-1]
+初始化dp[i][i]为1；该题要特别注意遍历的顺序，为什么先遍历结束的索引位置。
 + 时间复杂度：O(n²)
 + 空间复杂度： O(n²)  
 
@@ -780,10 +839,10 @@ var longestPalindrome = function (s) {
 };
 ```
 
-### 70.爬楼梯
-+ 类型：动态规划
-+ 网站：
-+ 口诀：很简单的，一维dp
+## 70.爬楼梯【一维dp】
++ 类型：一维dp
++ 题目链接：https://leetcode.cn/problems/climbing-stairs/description/
++ 思路：很简单的，一维dp
 + 时间复杂度：O(n)
 + 空间复杂度： O(n)  
 
