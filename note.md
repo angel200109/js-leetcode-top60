@@ -866,8 +866,8 @@ var climbStairs = function (n) {
 ## Page-2
 ### 54.螺旋矩阵【矩阵】
 + 类型：矩阵
-+ 网站：[https://leetcode.cn/problems/spiral-matrix/description/](https://leetcode.cn/problems/spiral-matrix/description/)
-+ 口诀：这题纯记做法，四个变量，先走顺时针走一圈，然后四个边界同时缩
++ 题目链接：[https://leetcode.cn/problems/spiral-matrix/description/](https://leetcode.cn/problems/spiral-matrix/description/)
++ 思路：这题纯记做法，四个变量，先走顺时针走一圈，然后四个边界同时缩
 注意，每一次走的时候，最后一个元素不走
 跳出循环后，如果还剩一行或者一列还有，要继续加入(记得要加else判断，不加else的话，只剩一个元素的时候，会重复加入res）
 + 时间复杂度：O(m*n)
@@ -908,8 +908,8 @@ var spiralOrder = function (matrix) {
 
 ### 200.岛屿数量【图】
 + 类型：图
-+ 网站：[https://leetcode.cn/problems/number-of-islands/](https://leetcode.cn/problems/number-of-islands/)
-+ 口诀：遇到陆地，count就+1，但是要沉没与它是同一块岛屿的陆地，避免重复计算
++ 题目链接：[https://leetcode.cn/problems/number-of-islands/](https://leetcode.cn/problems/number-of-islands/)
++ 思路：遇到陆地，count就+1，但是要沉没与它是同一块岛屿的陆地，避免重复计算
 turnToZero是递归函数，终止条件：当i和j不符合标准时 和 grid[i][j]="0"
 + 时间复杂度：O(m*n)
 + 空间复杂度： O(m*n)
@@ -948,8 +948,8 @@ function turnToZero(i, j, grid) {
 
 ### 300.最长上升子序列【一维dp】
 + 类型：一维dp
-+ 网站：[https://leetcode.cn/problems/longest-increasing-subsequence/](https://leetcode.cn/problems/longest-increasing-subsequence/)
-+ 口诀：dp[i]是这个元素结尾的最长递增子序列
++ 题目链接：[https://leetcode.cn/problems/longest-increasing-subsequence/](https://leetcode.cn/problems/longest-increasing-subsequence/)
++ 思路：dp[i]是这个元素结尾的最长递增子序列
 如果nums[j]<nums[i]，说明可以把nums[i]接在以nums[j]结尾的递增子序列后面
 注意为什么还要dp[i]参与Math.max？因为在内层循环中，dp[i] 可能在之前的 j 中已经被更新过了，我们需要保留到目前为止的最大值。
 + 时间复杂度：O(n²)
@@ -978,8 +978,8 @@ var lengthOfLIS = function (nums) {
 
 ### 56.合并区间【数组】
 + 类型：数组
-+ 网站：[https://leetcode.cn/problems/merge-intervals/description/](https://leetcode.cn/problems/merge-intervals/description/)
-+ 口诀：按照左端点排序，判断是否需要合并：
++ 题目链接：[https://leetcode.cn/problems/merge-intervals/description/](https://leetcode.cn/problems/merge-intervals/description/)
++ 思路：按照左端点排序，判断是否需要合并：
 当前区间的左端点 <= 正在合并区间的右端点
 如果有交集，要合并，修改正在合并区间的右端点
 + 时间复杂度：O(n log n)
@@ -1009,8 +1009,8 @@ var merge = function (intervals) {
 
 ### 704.二分查找【双指针】
 + 类型：双指针
-+ 网站：[https://leetcode.cn/problems/binary-search/description/](https://leetcode.cn/problems/binary-search/description/)
-+ 口诀：left<=right（闭区间），mid=Math.floor((left+right)/2)
++ 题目链接：[https://leetcode.cn/problems/binary-search/description/](https://leetcode.cn/problems/binary-search/description/)
++ 思路：left<=right（闭区间），mid=Math.floor((left+right)/2)
 + 时间复杂度：O(log n)
 + 空间复杂度： O(1)
 
@@ -1039,8 +1039,8 @@ var search = function (nums, target) {
 
 ### 129.求根到叶子节点数字之和【二叉树】
 + 类型：二叉树
-+ 网站：[https://leetcode.cn/problems/sum-root-to-leaf-numbers/](https://leetcode.cn/problems/sum-root-to-leaf-numbers/)
-+ 口诀：二叉树递归
++ 题目链接：[https://leetcode.cn/problems/sum-root-to-leaf-numbers/](https://leetcode.cn/problems/sum-root-to-leaf-numbers/)
++ 思路：二叉树递归
 + 时间复杂度：O(n)
 + 空间复杂度： O(h)
 
@@ -1075,8 +1075,8 @@ var sumNumbers = function (root) {
 
 ### 22.括号生成【回溯算法】
 + 类型：回溯算法dfs
-+ 网站：[https://leetcode.cn/problems/generate-parentheses/](https://leetcode.cn/problems/generate-parentheses/)
-+ 口诀：回溯算法 --> dfs
++ 题目链接：[https://leetcode.cn/problems/generate-parentheses/](https://leetcode.cn/problems/generate-parentheses/)
++ 思路：回溯算法 --> dfs
 处理操作：每一次放的时候，可以放左括号、可以放右括号（右括号要比左括号多的时候才可以去）
 + 时间复杂度：O(4^n / √n)
 + 空间复杂度： O(n)
@@ -1112,8 +1112,8 @@ var generateParenthesis = function (n) {
 
 ### 93.复原IP地址【回溯算法】
 + 类型：回溯算法dfs
-+ 网站：[https://leetcode.cn/problems/restore-ip-addresses/](https://leetcode.cn/problems/restore-ip-addresses/)
-+ 口诀：每次可以选的长度为1、2、3，根据三个条件进行剪枝
++ 题目链接：[https://leetcode.cn/problems/restore-ip-addresses/](https://leetcode.cn/problems/restore-ip-addresses/)
++ 思路：每次可以选的长度为1、2、3，根据三个条件进行剪枝
 + 时间复杂度：O(3^n)
 + 空间复杂度： O(n)
 
@@ -1158,8 +1158,8 @@ var restoreIpAddresses = function (s) {
 
 ### 322.零钱兑换【动态规划】
 + 类型：动态规划
-+ 网站：[https://leetcode.cn/problems/coin-change/description/](https://leetcode.cn/problems/coin-change/description/)
-+ 口诀：完全背包问题（每种物品可以无限次选取） --> 当前的硬币选还是不选？选几个？
++ 题目链接：[https://leetcode.cn/problems/coin-change/description/](https://leetcode.cn/problems/coin-change/description/)
++ 思路：完全背包问题（每种物品可以无限次选取） --> 当前的硬币选还是不选？选几个？
 dp[i][j]表示 --> 从前 i 种硬币，凑出金额j的最少硬币数
 细节很多：
 1.dp数组的行和列的长度（背包问题：物品和背包容量都需要从 0 开始）
@@ -1199,8 +1199,8 @@ var coinChange = function (coins, amount) {
 
 ### 104.二叉树的最大深度【二叉树】
 + 类型：二叉树
-+ 网站：[https://leetcode.cn/problems/maximum-depth-of-binary-tree/](https://leetcode.cn/problems/maximum-depth-of-binary-tree/)
-+ 口诀：dfs，计算左右子树的高度，再取Max加1
++ 题目链接：[https://leetcode.cn/problems/maximum-depth-of-binary-tree/](https://leetcode.cn/problems/maximum-depth-of-binary-tree/)
++ 思路：dfs，计算左右子树的高度，再取Max加1
 + 时间复杂度：O(n)
 + 空间复杂度： O(h)
 
@@ -1232,8 +1232,8 @@ var maxDepth = function (root) {
 
 ### 126.斐波那契数【一维dp】
 + 类型：一维dp
-+ 网站：[https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/)
-+ 口诀：一维dp：dp[n]=dp[n-1]+dp[n-2]，此方法可用于空间压缩
++ 题目链接：[https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/)
++ 思路：一维dp：dp[n]=dp[n-1]+dp[n-2]，此方法可用于空间压缩
 + 时间复杂度：O(n)
 + 空间复杂度： O(1)
 
@@ -1259,8 +1259,8 @@ var fib = function (n) {
 
 ### 695.岛屿的最大面积【图】
 + 类型：图
-+ 网站：[https://leetcode.cn/problems/max-area-of-island/description/](https://leetcode.cn/problems/max-area-of-island/description/)
-+ 口诀：跟岛屿数量模板差不多，岛屿数量的dfs函数不需要return值
++ 题目链接：[https://leetcode.cn/problems/max-area-of-island/description/](https://leetcode.cn/problems/max-area-of-island/description/)
++ 思路：跟岛屿数量模板差不多，岛屿数量的dfs函数不需要return值
 + 时间复杂度：O(m*n)
 + 空间复杂度： O(m*n)
 
@@ -1302,8 +1302,8 @@ function dfs(i, j, grid){
 
 ### 140.训练计划II【指针】
 + 类型：指针
-+ 网站：[https://leetcode.cn/problems/lian-biao-zhong-dao-shu-di-kge-jie-dian-lcof/description/](https://leetcode.cn/problems/lian-biao-zhong-dao-shu-di-kge-jie-dian-lcof/description/)
-+ 口诀：指针，循环两次，一次算总长度，一次算目标的node是正数的第几个
++ 题目链接：[https://leetcode.cn/problems/lian-biao-zhong-dao-shu-di-kge-jie-dian-lcof/description/](https://leetcode.cn/problems/lian-biao-zhong-dao-shu-di-kge-jie-dian-lcof/description/)
++ 思路：指针，循环两次，一次算总长度，一次算目标的node是正数的第几个
 方法二：快慢指针
 + 时间复杂度：O(n)
 + 空间复杂度： O(1)
@@ -1344,8 +1344,8 @@ var trainingPlan = function (head, cnt) {
 
 ### 94.二叉树的中序遍历【二叉树】
 + 类型：二叉树
-+ 网站：[https://leetcode.cn/problems/binary-tree-inorder-traversal/description/](https://leetcode.cn/problems/binary-tree-inorder-traversal/description/)
-+ 口诀：递归法dfs，注意中序遍历是左根右
++ 题目链接：[https://leetcode.cn/problems/binary-tree-inorder-traversal/description/](https://leetcode.cn/problems/binary-tree-inorder-traversal/description/)
++ 思路：递归法dfs，注意中序遍历是左根右
 + 时间复杂度：O(n)
 + 空间复杂度： O(h)
 
@@ -1377,8 +1377,8 @@ var inorderTraversal = function (root) {
 
 ### 42.接雨水【双指针】
 + 类型：双指针
-+ 网站：[https://leetcode.cn/problems/trapping-rain-water/description/](https://leetcode.cn/problems/trapping-rain-water/description/)
-+ 口诀：leftMax 是 从最左侧到当前 left 位置 这个区间内的 最大值。
++ 题目链接：[https://leetcode.cn/problems/trapping-rain-water/description/](https://leetcode.cn/problems/trapping-rain-water/description/)
++ 思路：leftMax 是 从最左侧到当前 left 位置 这个区间内的 最大值。
 rightMax 是 从当前 right 位置到最右侧 这个区间内的 最大值。
 当前位置的盛水量=min(leftMax,rightMax)-当前位置的高度（这个是思想，这个公式并没有体现在代码中）
 
@@ -1420,8 +1420,8 @@ var trap = function (height) {
 
 ### 1143.最长公共子序列【二维dp】
 + 类型：二维dp
-+ 网站：[https://leetcode.cn/problems/longest-common-subsequence/](https://leetcode.cn/problems/longest-common-subsequence/)
-+ 口诀：dp[i][j] 表示：text1 的前 i 个字符 和 text2 的前 j 个字符 的最长公共子序列的长度。
++ 题目链接：[https://leetcode.cn/problems/longest-common-subsequence/](https://leetcode.cn/problems/longest-common-subsequence/)
++ 思路：dp[i][j] 表示：text1 的前 i 个字符 和 text2 的前 j 个字符 的最长公共子序列的长度。
 如果c1字符与c2字符相同时 --> 最长公共子序列长度+1
 如果c1与c2字符不同时 --> 返回c1或c2向前减少一位之后的最长公共子序列中的较大者
 + 时间复杂度：O(m*n)
@@ -1456,8 +1456,8 @@ var longestCommonSubsequence = function (text1, text2) {
 
 ### 14.最长公共前缀【字符串】
 + 类型：字符串
-+ 网站：[https://leetcode.cn/problems/longest-common-prefix/](https://leetcode.cn/problems/longest-common-prefix/)
-+ 口诀：以第1个字符串的第i位置，跟每一个字符串的第i个位置比
++ 题目链接：[https://leetcode.cn/problems/longest-common-prefix/](https://leetcode.cn/problems/longest-common-prefix/)
++ 思路：以第1个字符串的第i位置，跟每一个字符串的第i个位置比
 + 时间复杂度：O(n*m)
 + 空间复杂度： O(1)
 
@@ -1483,8 +1483,8 @@ var longestCommonPrefix = function (strs) {
 
 ### 226.翻转二叉树【二叉树】
 + 类型：二叉树
-+ 网站：[https://leetcode.cn/problems/invert-binary-tree/description/](https://leetcode.cn/problems/invert-binary-tree/description/)
-+ 口诀：递归法 --> 交换左右子树
++ 题目链接：[https://leetcode.cn/problems/invert-binary-tree/description/](https://leetcode.cn/problems/invert-binary-tree/description/)
++ 思路：递归法 --> 交换左右子树
 + 时间复杂度：O(n)
 + 空间复杂度： O(h)
 
@@ -1520,8 +1520,8 @@ var invertTree = function (root) {
 
 ### 1556.千位分隔数【数组】
 + 类型：数组
-+ 网站：[https://leetcode.cn/problems/thousand-separator/description/](https://leetcode.cn/problems/thousand-separator/description/)
-+ 口诀：倒叙循环，遇到3的倍数，push一个点进数组
++ 题目链接：[https://leetcode.cn/problems/thousand-separator/description/](https://leetcode.cn/problems/thousand-separator/description/)
++ 思路：倒叙循环，遇到3的倍数，push一个点进数组
 + 时间复杂度：O(n)
 + 空间复杂度： O(n)
 
@@ -1548,8 +1548,8 @@ var thousandSeparator = function (n) {
 
 ### 62.不同路径【多维dp】
 + 类型：多维dp
-+ 网站：[https://leetcode.cn/problems/unique-paths/description/](https://leetcode.cn/problems/unique-paths/description/)
-+ 口诀：第一行第一列初始化为1
++ 题目链接：[https://leetcode.cn/problems/unique-paths/description/](https://leetcode.cn/problems/unique-paths/description/)
++ 思路：第一行第一列初始化为1
 + 时间复杂度：O(m*n)
 + 空间复杂度： O(m*n)
 
@@ -1580,8 +1580,8 @@ var uniquePaths = function (m, n) {
 ## Page-3
 ### 25.K个一组翻转链表【链表】
 + 类型：链表
-+ 网站：[https://leetcode.cn/problems/reverse-nodes-in-k-group/description/](https://leetcode.cn/problems/reverse-nodes-in-k-group/description/)
-+ 口诀：思路：分组 + 翻转 + 拼接
++ 题目链接：[https://leetcode.cn/problems/reverse-nodes-in-k-group/description/](https://leetcode.cn/problems/reverse-nodes-in-k-group/description/)
++ 思路：思路：分组 + 翻转 + 拼接
 想清楚变量都需要哪些，具体怎么指
 lastTail：上一组的尾节点
 + 时间复杂度：O(n)
@@ -1631,8 +1631,8 @@ var reverseKGroup = function (head, k) {
 
 ### 283.移动零【双指针】
 + 类型：双指针
-+ 网站：[https://leetcode.cn/problems/move-zeroes/description/](https://leetcode.cn/problems/move-zeroes/description/)
-+ 口诀：一个指针记录下一个非0的数存储的位置，一个指针遍历整个数组
++ 题目链接：[https://leetcode.cn/problems/move-zeroes/description/](https://leetcode.cn/problems/move-zeroes/description/)
++ 思路：一个指针记录下一个非0的数存储的位置，一个指针遍历整个数组
 + 时间复杂度：O(n)
 + 空间复杂度： O(1)
 
@@ -1659,8 +1659,8 @@ var moveZeroes = function (nums) {
 
 ### 236.二叉树的最近公共祖先【二叉树】
 + 类型：二叉树
-+ 网站：[https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/](https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/)
-+ 口诀：当node=p或者node=q，node就是LCA
++ 题目链接：[https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/](https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/)
++ 思路：当node=p或者node=q，node就是LCA
 如果node.left和node.right都找到，则node就是LCA
 + 时间复杂度：O(n)
 + 空间复杂度： O(h)
@@ -1701,8 +1701,8 @@ var lowestCommonAncestor = function (root, p, q) {
 
 ### 103.二叉树的锯齿形层序遍历【二叉树】
 + 类型：二叉树
-+ 网站：[https://leetcode.cn/problems/binary-tree-zigzag-level-order-traversal/](https://leetcode.cn/problems/binary-tree-zigzag-level-order-traversal/)
-+ 口诀：层次遍历的变形题
++ 题目链接：[https://leetcode.cn/problems/binary-tree-zigzag-level-order-traversal/](https://leetcode.cn/problems/binary-tree-zigzag-level-order-traversal/)
++ 思路：层次遍历的变形题
 + 时间复杂度：O(n)
 + 空间复杂度： O(n)
 
@@ -1744,8 +1744,8 @@ var zigzagLevelOrder = function (root) {
 
 ### 199.二叉树的右视图【二叉树】
 + 类型：二叉树
-+ 网站：[https://leetcode.cn/problems/binary-tree-right-side-view/description/](https://leetcode.cn/problems/binary-tree-right-side-view/description/)
-+ 口诀：层序遍历 --> 每一层push最后一个
++ 题目链接：[https://leetcode.cn/problems/binary-tree-right-side-view/description/](https://leetcode.cn/problems/binary-tree-right-side-view/description/)
++ 思路：层序遍历 --> 每一层push最后一个
 + 时间复杂度：O(n)
 + 空间复杂度： O(n)
 
@@ -1782,8 +1782,8 @@ var rightSideView = function (root) {
 
 ### 2.两数相加【链表】
 + 类型：链表
-+ 网站：[https://leetcode.cn/problems/add-two-numbers/](https://leetcode.cn/problems/add-two-numbers/)
-+ 口诀：定义一个dummy头结点，一个cur，用于遍历新链表的当前位置
++ 题目链接：[https://leetcode.cn/problems/add-two-numbers/](https://leetcode.cn/problems/add-two-numbers/)
++ 思路：定义一个dummy头结点，一个cur，用于遍历新链表的当前位置
 只要p1或者p2还有，就一直遍历，一位一位加，没有就补0，还要加上add
 + 时间复杂度：O(max(m,n))
 + 空间复杂度： O(max(m,n))
@@ -1825,8 +1825,8 @@ var addTwoNumbers = function (l1, l2) {
 
 ### 209.长度最小的子数组【滑动窗口】
 + 类型：滑动窗口
-+ 网站：[https://leetcode.cn/problems/minimum-size-subarray-sum/](https://leetcode.cn/problems/minimum-size-subarray-sum/)
-+ 口诀：滑动窗口 --> 遍历右指针，判断左指针要不要往后
++ 题目链接：[https://leetcode.cn/problems/minimum-size-subarray-sum/](https://leetcode.cn/problems/minimum-size-subarray-sum/)
++ 思路：滑动窗口 --> 遍历右指针，判断左指针要不要往后
 最后如果全部加起来都小于target（len=nums.length+1），返回0
 + 时间复杂度：O(n)
 + 空间复杂度： O(1)
@@ -1855,8 +1855,8 @@ var minSubArrayLen = function (target, nums) {
 
 ### 125.验证回文串【双指针】
 + 类型：双指针
-+ 网站：[https://leetcode.cn/problems/valid-palindrome/description/](https://leetcode.cn/problems/valid-palindrome/description/)
-+ 口诀：判断是否为回文字符串
++ 题目链接：[https://leetcode.cn/problems/valid-palindrome/description/](https://leetcode.cn/problems/valid-palindrome/description/)
++ 思路：判断是否为回文字符串
 先统一变小写，再使用while淘汰非字母数字的位置
 + 时间复杂度：O(n)
 + 空间复杂度： O(n)
@@ -1891,8 +1891,8 @@ function isValid(n) {
 
 ### 394.字符串解码【栈】
 + 类型：栈
-+ 网站：[https://leetcode.cn/problems/decode-string/](https://leetcode.cn/problems/decode-string/)
-+ 口诀：分成四种判断：数字、[、 ]、 字母
++ 题目链接：[https://leetcode.cn/problems/decode-string/](https://leetcode.cn/problems/decode-string/)
++ 思路：分成四种判断：数字、[、 ]、 字母
 为什么遇到 [ 要清空num和result？因为遇到 [ 意味着进入了一个新的嵌套层级，当前层级的数字和字符串都已经处理完毕，需要保存起来，然后清空变量准备处理内层的内容。
 + 时间复杂度：O(maxK * n)
 + 空间复杂度： O(n)
@@ -1928,8 +1928,8 @@ var decodeString = function (s) {
 
 ### 101.对称二叉树【二叉树】
 + 类型：二叉树
-+ 网站：[https://leetcode.cn/problems/symmetric-tree/](https://leetcode.cn/problems/symmetric-tree/)
-+ 口诀：dfs传的是left和right，而不是node
++ 题目链接：[https://leetcode.cn/problems/symmetric-tree/](https://leetcode.cn/problems/symmetric-tree/)
++ 思路：dfs传的是left和right，而不是node
 先判断root.left是否等于root.right，然后递归判断left.left==right.right?left.right==right.left?
 + 时间复杂度：O(n)
 + 空间复杂度： O(h)
@@ -1965,8 +1965,8 @@ var isSymmetric = function (root) {
 
 ### 155.最小栈【栈】
 + 类型：栈
-+ 网站：[https://leetcode.cn/problems/min-stack/](https://leetcode.cn/problems/min-stack/)
-+ 口诀：如何记录最小值？用另一个栈来实现，push的时候它也要push，pop的时候它也要pop
++ 题目链接：[https://leetcode.cn/problems/min-stack/](https://leetcode.cn/problems/min-stack/)
++ 思路：如何记录最小值？用另一个栈来实现，push的时候它也要push，pop的时候它也要pop
 + 时间复杂度：O(1)
 + 空间复杂度： O(n)
 
@@ -2020,8 +2020,8 @@ MinStack.prototype.getMin = function () {
 
 ### 43.字符串相乘【数组】
 + 类型：数组
-+ 网站：[https://leetcode.cn/problems/multiply-strings/description/](https://leetcode.cn/problems/multiply-strings/description/)
-+ 口诀：想清楚竖式乘法的过程
++ 题目链接：[https://leetcode.cn/problems/multiply-strings/description/](https://leetcode.cn/problems/multiply-strings/description/)
++ 思路：想清楚竖式乘法的过程
 注意： +是一元加运算符，它会尝试把这个值转换成数字。
 数组索引 i + j + 1 存储个位，i + j 接收进位。
 + 时间复杂度：O(m*n)
@@ -2059,8 +2059,8 @@ var multiply = function (num1, num2) {
 
 ### 198.打家劫舍【一维dp】
 + 类型：一维dp
-+ 网站：[https://leetcode.cn/problems/house-robber/description/](https://leetcode.cn/problems/house-robber/description/)
-+ 口诀：状态转移方程：
++ 题目链接：[https://leetcode.cn/problems/house-robber/description/](https://leetcode.cn/problems/house-robber/description/)
++ 思路：状态转移方程：
 i不偷：i-1能偷 --> dp[i-1]
 i偷：i-1 不能偷 --> dp[i-2] + nums[i]
 + 时间复杂度：O(n)
@@ -2085,8 +2085,8 @@ var rob = function (nums) {
 
 ### 160.相交链表【链表】
 + 类型：链表
-+ 网站：[https://leetcode.cn/problems/intersection-of-two-linked-lists/](https://leetcode.cn/problems/intersection-of-two-linked-lists/)
-+ 口诀：如果有交点，链表A的非公共部分是a，链表B的非公共部分是b，公共部分是c，所以走完自己的，走对方的，a+c+b=b+c+a，一定会一起走到交点
++ 题目链接：[https://leetcode.cn/problems/intersection-of-two-linked-lists/](https://leetcode.cn/problems/intersection-of-two-linked-lists/)
++ 思路：如果有交点，链表A的非公共部分是a，链表B的非公共部分是b，公共部分是c，所以走完自己的，走对方的，a+c+b=b+c+a，一定会一起走到交点
 如果没有交点，a+b=b+a，一定会一起走到null
 所以记住，走完自己的，走别人的
 易错：不可以p1 = p1.next? p1.next : headB;p2 = p2,next ? p2.next : headA; 因为如果本来p1或者p2为null，就会报错，宁愿多走一个节点null
@@ -2126,8 +2126,8 @@ var getIntersectionNode = function (headA, headB) {
 
 ### 718.最长重复子数组【二维dp】
 + 类型：二维dp
-+ 网站：[https://leetcode.cn/problems/maximum-length-of-repeated-subarray/description/](https://leetcode.cn/problems/maximum-length-of-repeated-subarray/description/)
-+ 口诀：dp[i][j]代表：以 nums1[i-1] 和 nums2[j-1] 这两个元素作为结尾时，最长的公共子数组长度。
++ 题目链接：[https://leetcode.cn/problems/maximum-length-of-repeated-subarray/description/](https://leetcode.cn/problems/maximum-length-of-repeated-subarray/description/)
++ 思路：dp[i][j]代表：以 nums1[i-1] 和 nums2[j-1] 这两个元素作为结尾时，最长的公共子数组长度。
 dp[i][j] = dp[i - 1][j - 1] + 1;所以要从前面的dp[1][1]开始算
 + 时间复杂度：O(m*n)
 + 空间复杂度： O(m*n)
@@ -2159,8 +2159,8 @@ var findLength = function (nums1, nums2) {
 
 ### 122.买卖股票的最佳时机II【贪心】
 + 类型：贪心
-+ 网站：[https://leetcode.cn/problems/best-time-to-buy-and-sell-stock-ii/description/](https://leetcode.cn/problems/best-time-to-buy-and-sell-stock-ii/description/)
-+ 口诀：赚钱就要，不赚钱就不要。
++ 题目链接：[https://leetcode.cn/problems/best-time-to-buy-and-sell-stock-ii/description/](https://leetcode.cn/problems/best-time-to-buy-and-sell-stock-ii/description/)
++ 思路：赚钱就要，不赚钱就不要。
 + 时间复杂度：O(n)
 + 空间复杂度： O(1)
 
@@ -2183,8 +2183,8 @@ var maxProfit = function (prices) {
 
 ### 105.从前序与中序遍历序列构造二叉树【二叉树】
 + 类型：二叉树
-+ 网站：[https://leetcode.cn/problems/construct-binary-tree-from-preorder-and-inorder-traversal/description/](https://leetcode.cn/problems/construct-binary-tree-from-preorder-and-inorder-traversal/description/)
-+ 口诀：前序的第一个是根，在中序里找根，就可以知道左子树的长度和右子树的长度。然后在前序和中序中，把左子树和右子树重新分出来，继续迭代。
++ 题目链接：[https://leetcode.cn/problems/construct-binary-tree-from-preorder-and-inorder-traversal/description/](https://leetcode.cn/problems/construct-binary-tree-from-preorder-and-inorder-traversal/description/)
++ 思路：前序的第一个是根，在中序里找根，就可以知道左子树的长度和右子树的长度。然后在前序和中序中，把左子树和右子树重新分出来，继续迭代。
 + 时间复杂度：O(n²)
 + 空间复杂度： O(n)
 
@@ -2228,8 +2228,8 @@ var buildTree = function (preorder, inorder) {
 
 ### 19.删除链表的倒数第N个结点【链表】
 + 类型：链表
-+ 网站：[https://leetcode.cn/problems/remove-nth-node-from-end-of-list/](https://leetcode.cn/problems/remove-nth-node-from-end-of-list/)
-+ 口诀：链表 --> 快慢指针，找倒数n+1个节点
++ 题目链接：[https://leetcode.cn/problems/remove-nth-node-from-end-of-list/](https://leetcode.cn/problems/remove-nth-node-from-end-of-list/)
++ 思路：链表 --> 快慢指针，找倒数n+1个节点
 1、创一个虚拟头结点（因为可能要删第一个节点）
 2、定义快指针、满指针，都指向虚拟头结点
 3、快指针先走n+1步（至于为什么是n+1，自己模拟一下）
@@ -2271,8 +2271,8 @@ var removeNthFromEnd = function (head, n) {
 
 ### 384.打乱数组【洗牌算法】
 + 类型：数组 洗牌算法
-+ 网站：[https://leetcode.cn/problems/shuffle-an-array/](https://leetcode.cn/problems/shuffle-an-array/)
-+ 口诀：洗牌算法，等概率选择每个位置应该填哪个数
++ 题目链接：[https://leetcode.cn/problems/shuffle-an-array/](https://leetcode.cn/problems/shuffle-an-array/)
++ 思路：洗牌算法，等概率选择每个位置应该填哪个数
 位置i的数需要和在[i,n)区间随机取一个数进行交换
 + 时间复杂度：O(n)
 + 空间复杂度： O(n)
@@ -2318,8 +2318,8 @@ Solution.prototype.shuffle = function () {
 
 ### 144.二叉树的前序遍历【二叉树】
 + 类型：二叉树
-+ 网站：[https://leetcode.cn/problems/binary-tree-preorder-traversal/description/](https://leetcode.cn/problems/binary-tree-preorder-traversal/description/)
-+ 口诀：递归法（同一套路 好记）
++ 题目链接：[https://leetcode.cn/problems/binary-tree-preorder-traversal/description/](https://leetcode.cn/problems/binary-tree-preorder-traversal/description/)
++ 思路：递归法（同一套路 好记）
 + 时间复杂度：O(n)
 + 空间复杂度： O(h)
 
